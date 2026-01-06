@@ -1,116 +1,181 @@
-[简体中文](docs/README_CN.md)
+# PyVideoTrans Hugging Face Spaces 部署
 
+基于PyVideoTrans的Hugging Face Spaces部署版本，支持：
+- 🤖 Whisper Large v3 语音识别
+- 🌐 自定义翻译端点
+- 🔊 Edge TTS 语音合成
+- 🎬 完整视频处理流程
 
-> ## Recall.ai - Meeting Transcription API
->
-> If you’re looking for a transcription API for meetings, consider checking out **[Recall.ai](https://www.recall.ai/product/meeting-transcription-api?utm_source=github&utm_medium=sponsorship&utm_campaign=jianchang512-pyvideotrans)** , an API that works with Zoom, Google Meet, Microsoft Teams, and more. Recall.ai diarizes by pulling the speaker data and separate audio streams from the meeting platforms, which means 100% accurate speaker diarization with actual speaker names.
+## 快速开始
 
+### 1. 创建Hugging Face Space
+1. 访问 [Hugging Face Spaces](https://huggingface.co/spaces)
+2. 选择 "Create new Space"
+3. 选择 SDK: `Docker`
+4. 复制项目文件
 
-## Video Translation & Dubbing Tool
-
-This is a powerful **open-source video translation / audio transcription / speech synthesis tool**, dedicated to seamlessly converting videos from one language to another, complete with dubbed audio and subtitles.
-
-
-## Core Features at a Glance
-
-*   **Fully Automatic Video/Audio Translation**: Intelligently recognizes and transcribes voices in audio/video, generates source language subtitles, translates them to the target language, performs dubbing, and finally merges the new audio and subtitles into the original video—all in one go.
-*   **Voice Transcription / Audio & Video to Subtitles**: Batch transcribes human speech from video or audio files into SRT subtitle files with precise time codes.
-*   **Speech Synthesis / Text-to-Speech (TTS)**: Utilizes various advanced TTS channels to generate high-quality, natural-sounding voiceovers for your text or SRT subtitle files.
-*   **SRT Subtitle Translation**: Supports batch translation of SRT subtitle files, preserving original timestamps and formatting, while providing multiple bilingual subtitle styles.
-*   **Real-time Speech-to-Text**: Supports real-time microphone monitoring to convert speech into text.
-
-
-
-## How It Works
-
-Before getting started, please ensure you understand the core working mechanism of this software:
-
-**First, the `human voice` in the audio or video is converted into a subtitle file via the [Speech Recognition Channel]. Next, this subtitle file is translated into the target language via the [Translation Channel]. Then, the translated subtitles are used to generate audio via the selected [Dubbing Channel]. Finally, the subtitles, audio, and original video are embedded and aligned to complete the video translation process.**
-
-*   **Can Handle**: Any audio or video containing human speech, regardless of whether it has embedded subtitles.
-*   **Cannot Handle**: Videos containing only background music and hardcoded subtitles but no spoken voice. This software also cannot directly extract hardcoded subtitles from video frames.
-
-
-
-## Pre-packaged Version (Windows 10/11 Only, MacOS/Linux Use Source Code)
-
-> Packed using PyInstaller. No antivirus evasion or signing has been applied; antivirus software may flag it as a virus. Please add it to your trust list or deploy from source.
-
-0. [Click to download the pre-packaged version](https://github.com/jianchang512/pyvideotrans/releases), unzip it to a directory with **no spaces** in the path, and double-click `sp.exe`.
-
-1. Unzip to an English path, ensuring the path contains no spaces. After unzipping, double-click `sp.exe` (If you encounter permission issues, right-click and run as administrator).
-
-2. **Note**: You must unzip the file before use. Do not run it directly from inside the compressed archive, and do not move the `sp.exe` file to another location after unzipping.
-
-
-
-## Source Code Deployment
-
-> [Recommended: Install using `uv`. If you don't have `uv` yet, check the official installation guide.](https://docs.astral.sh/uv/getting-started/installation/)
-
-1. **Prerequisites for MacOS/Linux**
-
-	**MacOS**: Execute the following commands to install the required libraries:
-    ```bash
-    brew install libsndfile ffmpeg git rubberband
-
-   
-    ```
-	
-	**Linux**: Install `ffmpeg` using centos like  `sudo yum install -y ffmpeg rubberband-cli libsndfile1-dev` or  ubuntu like `apt-get install ffmpeg rubberband-cli libsndfile1-dev`
-
-2. Create a folder with **no spaces** in its name. Open a terminal in that folder and execute:
-	```bash
-	git clone https://github.com/jianchang512/pyvideotrans
-	cd pyvideotrans
-	```
-	> Alternatively, download the source code directly from https://github.com/jianchang512/pyvideotrans by clicking the green *Code* button, unzip it, and navigate to the directory containing `sp.py`.
-
-3. Run `uv sync` to install modules. Depending on your network connection, this may take anywhere from a few minutes to over ten minutes. 
-
-4. Run `uv run sp.py` to launch the software interface.
-
-
-## Source Deployment Troubleshooting
-
-1. By default, the software uses `ctranslate2` version 4.x, which only supports CUDA 12.x. If your CUDA version is lower than 12 and you cannot upgrade, please execute the following commands to uninstall `ctranslate2` and reinstall a compatible version:
-
+### 2. 配置环境变量
+在Space设置中添加：
 ```bash
-uv remove ctranslate2
-
-uv add ctranslate2==3.24.0
+WHISPER_MODEL=openai/whisper-large-v3
+EDGE_TTS_VOICE=zh-CN-YunjianNeural
+API_HOST=0.0.0.0
+API_PORT=7860
 ```
 
-2. Use a better audio acceleration
+### 3. 选择硬件
+- **推荐**: `gpu-t4` (支持CUDA加速)
+- **免费**: `cpu-basic` (速度较慢)
 
-https://breakfastquay.com/rubberband/
+## 功能特性
 
+✅ **语音识别**: Whisper Large v3，支持多语言
+✅ **翻译服务**: 自定义API端点，兼容多种格式  
+✅ **语音合成**: Edge TTS，多种音色选择
+✅ **Web界面**: 直观易用的操作界面
+✅ **API接口**: 完整的RESTful API
+✅ **健康监控**: 实时状态检查
 
-## Tutorials and Documentation
+## API端点
 
-Please visit https://pyvideotrans.com
+| 端点 | 方法 | 功能 |
+|------|------|------|
+| `/health` | GET | 健康检查 |
+| `/hf/whisper` | POST | 语音识别 |
+| `/hf/translate` | POST | 文本翻译 |
+| `/hf/tts` | POST | 语音合成 |
+| `/hf/pipeline` | POST | 完整流程 |
+| `/hf/status` | GET | 服务状态 |
 
+## 使用示例
 
+### Python调用
+```python
+import requests
 
-## Software Preview
-<img width="1772" height="972" alt="2" src="https://github.com/user-attachments/assets/d03edfd9-8f21-44df-8a74-e9c7a3c48103" />
+# 语音识别
+with open("audio.wav", "rb") as f:
+    response = requests.post("https://your-space.hf.space/hf/whisper", 
+                           files={"audio": f})
+    result = response.json()
+    print(result["data"]["text"])
 
+# 翻译
+response = requests.post("https://your-space.hf.space/hf/translate",
+                        json={"text": "Hello", "source_lang": "en", "target_lang": "zh-cn"})
+result = response.json()
+print(result["data"]["translated_text"])
 
+# 语音合成
+response = requests.post("https://your-space.hf.space/hf/tts",
+                        json={"text": "你好", "voice": "zh-CN-YunjianNeural"})
+with open("output.mp3", "wb") as f:
+    f.write(response.content)
+```
 
+### cURL调用
+```bash
+# 语音识别
+curl -X POST https://your-space.hf.space/hf/whisper \
+  -F "audio=@test.wav" \
+  -F "source_language=auto"
 
+# 翻译
+curl -X POST https://your-space.hf.space/hf/translate \
+  -H "Content-Type: application/json" \
+  -d '{"text":"Hello","source_lang":"en","target_lang":"zh-cn"}'
 
+# 语音合成
+curl -X POST https://your-space.hf.space/hf/tts \
+  -H "Content-Type: application/json" \
+  -d '{"text":"Hello","voice":"en-US-AriaNeural"}' \
+  --output output.mp3
+```
 
-## Acknowledgements
+## 本地开发
 
-> This program relies primarily on the following open-source projects:
+### Docker构建
+```bash
+docker build -t pyvideotrans .
+docker run -p 7860:7860 pyvideotrans
+```
 
-1. [ffmpeg](https://github.com/FFmpeg/FFmpeg)
-2. [PySide6](https://pypi.org/project/PySide6/)
-3. [edge-tts](https://github.com/rany2/edge-tts)
-4. [faster-whisper](https://github.com/SYSTRAN/faster-whisper)
-5. [openai-whisper](https://github.com/openai/whisper)
-6. [pydub](https://github.com/jiaaro/pydub)
-6. [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx)
+### 直接运行
+```bash
+python start.py
+```
 
+## 配置说明
 
+### 支持的Whisper模型
+- `openai/whisper-large-v3` (推荐)
+- `openai/whisper-medium`
+- `openai/whisper-small`
+- `openai/whisper-tiny`
 
+### Edge TTS语音
+- **中文**: `zh-CN-YunjianNeural`, `zh-CN-XiaoxiaoNeural`
+- **英文**: `en-US-AriaNeural`, `en-US-GuyNeural`
+- **其他**: `ja-JP-NanamiNeural`, `ko-KR-SunHiNeural`
+
+### 自定义翻译API
+支持多种翻译服务格式：
+- Google Translate格式
+- DeepL格式  
+- Azure Translator格式
+- 自定义API格式
+
+## 性能限制
+- 最大文件: 100MB
+- 最大处理时间: 30分钟
+- 并发请求: 最多3个
+- 内存限制: 4GB
+
+## 故障排除
+
+### 构建失败
+```bash
+docker build --no-cache -t pyvideotrans .
+```
+
+### 内存不足
+- 选择更大硬件配置
+- 使用int8量化: `WHISPER_COMPUTE_TYPE=int8`
+- 减少并发数
+
+### 模型下载失败
+手动下载模型：
+```python
+from huggingface_hub import snapshot_download
+snapshot_download(repo_id="openai/whisper-large-v3", local_dir="./models")
+```
+
+## 技术架构
+
+```
+┌─────────────────┐    ┌──────────────────┐    ┌─────────────────┐
+│   Gradio UI     │────│   Flask API      │────│   Whisper Lv3   │
+│   (Web界面)     │    │   (RESTful)      │    │   (语音识别)     │
+└─────────────────┘    └──────────────────┘    └─────────────────┘
+                              │
+                    ┌──────────────────┐
+                    │  Custom API      │
+                    │  (翻译端点)       │
+                    └──────────────────┘
+                              │
+                    ┌──────────────────┐
+                    │   Edge TTS       │
+                    │   (语音合成)      │
+                    └──────────────────┘
+```
+
+## 许可证
+
+MIT License
+
+## 贡献
+
+欢迎提交Issue和Pull Request！
+
+---
+**注意**: 本项目基于pyVideoTrans开发，专为Hugging Face Spaces优化。

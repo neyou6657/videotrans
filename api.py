@@ -26,8 +26,19 @@ if __name__ == '__main__':
     #### api文档 https://pyvideotrans.com/api-cn
     config.exec_mode='api'
     ROOT_DIR = config.ROOT_DIR
-    HOST = "127.0.0.1"
-    PORT = 9011
+    
+    # 检测运行环境，自动设置主机和端口
+    import os
+    if os.environ.get('HF_SPACE') or os.environ.get('SPACE_ID'):
+        # Hugging Face Spaces环境
+        HOST = "0.0.0.0"
+        PORT = 7860
+    else:
+        # 本地开发环境
+        HOST = "127.0.0.1"
+        PORT = 9011
+    
+    # 如果存在host.txt文件，优先使用文件中的配置
     if Path(ROOT_DIR+'/host.txt').is_file():
         host_str=Path(ROOT_DIR+'/host.txt').read_text(encoding='utf-8').strip()
         host_str=re.sub(r'https?://','',host_str).split(':')
