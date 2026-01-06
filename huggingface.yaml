@@ -1,0 +1,59 @@
+# PyVideoTrans Hugging Face Spaces Configuration
+# See https://huggingface.co/docs/spaces/reference/api-reference for more details
+
+# Space元数据
+title: "PyVideoTrans - 视频字幕翻译配音工具"
+sdk: docker
+sdk_version: "3.0.2"
+language: ["zh", "en"]
+tags:
+  - video
+  - translation  
+  - tts
+  - whisper
+  - speech
+  - dubbing
+  - subtitle
+license: mit
+emoji: "🎬"
+pinned: false
+
+# 硬件配置
+# hardware: cpu-basic        # CPU基础版
+hardware: gpu-t4            # GPU版（推荐，支持CUDA加速）
+# hardware: gpu-a10g        # 高性能GPU版
+
+# 可选：设置环境变量
+variables:
+  # 翻译API配置（可选）
+  TRANSLATION_API_URL: ""
+  TRANSLATION_API_KEY: ""
+  
+  # Edge TTS配置  
+  EDGE_TTS_VOICE: "zh-CN-YunjianNeural"
+  EDGE_TTS_RATE: "+0%"
+  EDGE_TTS_VOLUME: "+0%"
+  
+  # Whisper模型配置
+  WHISPER_MODEL: "openai/whisper-large-v3"
+  WHISPER_DEVICE: "cpu"    # cpu或cuda
+  WHISPER_COMPUTE_TYPE: "int8"  # int8, float16, float32
+  
+  # API配置
+  API_HOST: "0.0.0.0"
+  API_PORT: "7860"
+
+# 构建配置
+hf_oauth: false
+
+# 可选：限制并发数量
+max_concurrent_uploads: 3
+
+# 可选：文件大小限制
+max_file_size: "100MB"
+
+# 可选：内存限制
+memory: 4GB
+
+# 可选：存储限制
+storage: 20GB

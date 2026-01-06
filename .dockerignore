@@ -1,0 +1,67 @@
+# Git相关
+.git
+.gitignore
+.gitattributes
+
+# Python相关
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+env
+pip-log.txt
+pip-delete-this-directory.txt
+.tox
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.log
+.mypy_cache
+.pytest_cache
+.hypothesis
+
+# IDE相关
+.vscode
+.idea
+*.swp
+*.swo
+*~
+
+# 操作系统相关
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# 项目特定
+logs/
+models/
+cache/
+temp/
+tmp/
+*.tmp
+*.temp
+down*.py
+*.bat
+*.sh
+run*.bat
+testcuda.py
+uv.lock
+
+# 文档
+docs/
+README.md
+README_hf.md
+law.txt
+
+# 不需要的组件
+ffmpeg/
+ffmpeg.txt
+models/models--*
